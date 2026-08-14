@@ -32,7 +32,8 @@ def load_artifacts():
     model = GenderClassifier(input_dim=input_dim)
     model.load_state_dict(torch.load(
         os.path.join(MODELS_DIR, "gender_model.pth"),
-        map_location=torch.device("cpu")
+        map_location=torch.device("cpu"),
+        weights_only=True
     ))
     model.eval()
 
